@@ -27,23 +27,28 @@ jobs:
     needs: [lint]
     strategy:
       matrix:
-        php-version: ["8.3", "8.4", "8.5"]
+        php-version: ["8.4", "8.5"]
       fail-fast: false
     uses: ./.github/workflows/build-image.yml
     with:
       php-version: ${{ matrix.php-version }}
-      drupal-version: "11.4.x"
+      drupal-version: "11.5.x"
     permissions:
       contents: read
       packages: write
 
   # build the rest of the Drupal+php images
+  # (cache-seed already builds and pushes Drupal 11.5)
   build-push:
     needs: [cache-seed]
     strategy:
       matrix:
-        php-version: ["8.3", "8.4", "8.5"]
-        drupal-version: ["10.6.x", "11.3.x"]
+        php-version: ["8.4", "8.5"]
+        drupal-version: ["11.4.x", "12.0.x"]
+        # Drupal 12 requires PHP >= 8.5
+        exclude:
+          - php-version: "8.4"
+            drupal-version: "12.0.x"
       max-parallel: 3
       fail-fast: false
     uses: ./.github/workflows/build-image.yml

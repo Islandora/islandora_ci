@@ -2,14 +2,14 @@
 
 Drupal docker images to easily run linters and phpunit tests for various combinations of Drupal and PHP.
 
-e.g. to test the islandora module in Drupal 11.3 in php 8.3 you can run
+e.g. to test the islandora module in Drupal 11.5 in php 8.4 you can run
 
 ```bash
 ENABLE_MODULES=islandora
 docker run --rm \
   --volume $(pwd):/var/www/drupal/web/modules/contrib/$MODULE:r \
   --env ENABLE_MODULES \
- ghcr.io/islandora/ci:11.3-php8.3
+ ghcr.io/islandora/ci:11.5-php8.4
 ```
 
 ## Settings
